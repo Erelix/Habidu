@@ -1,122 +1,97 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { Box, CssBaseline } from '@mui/material'
+import HomeFilledIcon from '@mui/icons-material/HomeFilled';
+import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
+import StarIcon from '@mui/icons-material/Star'
+import PersonIcon from '@mui/icons-material/Person'
+import GroupIcon from '@mui/icons-material/Group';
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import LeaderboardIcon from '@mui/icons-material/Leaderboard';
 
-function App() {
-  const [count, setCount] = useState(0)
+import DashboardLayout from './components/layout/DashboardLayout'
+import { HomePage, HabitsPage, GoalsPage, ProfilePage, FriendsPage, CalendarPage, AchievementsPage, LeaderboardPage } from './pages/ExportPages'
+import type { Navigation } from './types/navigation'
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+const NAVIGATION: Navigation[] = [
+  {
+    segment: 'home',
+    title: 'Home',
+    icon: <HomeFilledIcon />,
+  },
+  {
+    segment: 'habits',
+    title: 'Habits',
+    icon: <FitnessCenterIcon />,
+  },
+  {
+    segment: 'goals',
+    title: 'Goals',
+    icon: <StarIcon />,
+  },
+  {
+    segment: 'profile',
+    title: 'Profile',
+    icon: <PersonIcon />,
+  },
+  {
+    segment: 'friends',
+    title: 'Friends',
+    icon: <GroupIcon />,
+  },
+  {
+    segment: 'calendar',
+    title: 'Calendar',
+    icon: <CalendarMonthIcon />,
+  },
+  {
+    segment: 'achievements',
+    title: 'Achievements',
+    icon: <EmojiEventsIcon />,
+  },
+  {
+    segment: 'leaderboard',
+    title: 'Leaderboard',
+    icon: <LeaderboardIcon />,
+  },
+]
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function PageContent({ segment }: { segment: string }) {
+  switch (segment) {
+    case 'home':
+      return <HomePage />
+    case 'habits':
+      return <HabitsPage />
+    case 'goals':
+      return <GoalsPage />
+    case 'profile':
+      return <ProfilePage />
+    case 'friends':
+      return <FriendsPage />
+    case 'calendar':
+      return <CalendarPage />
+    case 'achievements':
+      return <AchievementsPage />
+    case 'leaderboard':
+      return <LeaderboardPage />
+    default:
+      return <HomePage />
+  }
 }
 
-export default App
+export default function App() {
+  const [currentSegment, setCurrentSegment] = useState('home')
+
+  return (
+      <Box sx={{ display: 'flex' }}>
+        <CssBaseline />
+        <DashboardLayout
+          navigation={NAVIGATION}
+          currentSegment={currentSegment}
+          onNavigate={setCurrentSegment}
+        >
+          <PageContent segment={currentSegment} />
+        </DashboardLayout>
+      </Box>
+  )
+}

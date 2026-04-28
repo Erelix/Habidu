@@ -1,0 +1,8 @@
+export { default as HomePage } from './HomePage'
+export { default as HabitsPage } from './HabitsPage'
+export { default as GoalsPage } from './GoalsPage'
+export { default as ProfilePage } from './ProfilePage'
+export { default as FriendsPage } from './FriendsPage'
+export { default as CalendarPage } from './CalendarPage'
+export { default as AchievementsPage } from './AchievementsPage'
+export { default as LeaderboardPage } from './LeaderboardPage'
