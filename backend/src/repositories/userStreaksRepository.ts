@@ -1,12 +1,11 @@
-import { Types } from 'mongoose';
 import { UserStreaks, IUserStreaks, ISectionStreak } from '../models/userStreaks';
 
-export async function findOrCreateByUserId(userId: string): Promise<IUserStreaks> {
-  let userStreaks = await UserStreaks.findOne({ userId });
+export async function findOrCreateByCreatedBy(createdBy: string): Promise<IUserStreaks> {
+  let userStreaks = await UserStreaks.findOne({ createdBy });
 
   if (!userStreaks) {
     userStreaks = await UserStreaks.create({
-      userId: new Types.ObjectId(userId),
+      createdBy,
       streaks: {
         daily: { currentStreak: 0, personalBest: 0 },
         weekly: { currentStreak: 0, personalBest: 0 },
@@ -19,27 +18,23 @@ export async function findOrCreateByUserId(userId: string): Promise<IUserStreaks
 }
 
 export async function updateStreakForSection(
-  userId: string,
+  createdBy: string,
   section: 'daily' | 'weekly' | 'monthly',
   streakUpdate: Partial<ISectionStreak>
 ): Promise<IUserStreaks | null> {
-  return UserStreaks.findOneAndUpdate(
-    { userId: new Types.ObjectId(userId) },
-    { $set: { [`streaks.${section}`]: streakUpdate } },
-    { new: true }
-  );
+  return UserStreaks.findOneAndUpdate({ createdBy }, { $set: { [`streaks.${section}`]: streakUpdate } }, { new: true });
 }
 
-export async function getStreaksByUserId(userId: string): Promise<IUserStreaks | null> {
-  return UserStreaks.findOne({ userId: new Types.ObjectId(userId) });
+export async function getStreaksByCreatedBy(createdBy: string): Promise<IUserStreaks | null> {
+  return UserStreaks.findOne({ createdBy });
 }
 
 export async function incrementCurrentStreak(
-  userId: string,
+  createdBy: string,
   section: 'daily' | 'weekly' | 'monthly'
 ): Promise<IUserStreaks | null> {
   return UserStreaks.findOneAndUpdate(
-    { userId: new Types.ObjectId(userId) },
+    { createdBy },
     {
       $inc: { [`streaks.${section}.currentStreak`]: 1 },
     },
@@ -48,11 +43,11 @@ export async function incrementCurrentStreak(
 }
 
 export async function resetCurrentStreak(
-  userId: string,
+  createdBy: string,
   section: 'daily' | 'weekly' | 'monthly'
 ): Promise<IUserStreaks | null> {
   return UserStreaks.findOneAndUpdate(
-    { userId: new Types.ObjectId(userId) },
+    { createdBy },
     {
       $set: { [`streaks.${section}.currentStreak`]: 0 },
     },
@@ -61,11 +56,11 @@ export async function resetCurrentStreak(
 }
 
 export async function updatePersonalBestIfNeeded(
-  userId: string,
+  createdBy: string,
   section: 'daily' | 'weekly' | 'monthly',
   currentStreak: number
 ): Promise<IUserStreaks | null> {
-  const userStreaks = await UserStreaks.findOne({ userId: new Types.ObjectId(userId) });
+  const userStreaks = await UserStreaks.findOne({ createdBy });
 
   if (!userStreaks) return null;
 
@@ -74,7 +69,7 @@ export async function updatePersonalBestIfNeeded(
 
   if (newPersonalBest > sectionStreaks.personalBest) {
     return UserStreaks.findOneAndUpdate(
-      { userId: new Types.ObjectId(userId) },
+      { createdBy },
       {
         $set: { [`streaks.${section}.personalBest`]: newPersonalBest },
       },

@@ -1,4 +1,4 @@
-import { Schema, model, Document, Types } from 'mongoose';
+import { Schema, model, Document } from 'mongoose';
 
 export interface ISectionStreak {
   currentStreak: number;
@@ -7,7 +7,7 @@ export interface ISectionStreak {
 }
 
 export interface IUserStreaks extends Document {
-  userId: Types.ObjectId;
+  createdBy: string;
   streaks: {
     daily: ISectionStreak;
     weekly: ISectionStreak;
@@ -26,9 +26,8 @@ const SectionStreakSchema = new Schema<ISectionStreak>(
 
 const UserStreaksSchema = new Schema<IUserStreaks>(
   {
-    userId: {
-      type: Schema.Types.ObjectId,
-      ref: 'User',
+    createdBy: {
+      type: String,
       required: true,
       unique: true,
     },

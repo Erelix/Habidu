@@ -30,6 +30,7 @@ export interface Habit {
   notes?: string;
   currentStreak?: number;
   personalBest?: number;
+  createdBy?: string;
 }
 
 export interface HabitLog {

@@ -9,6 +9,7 @@ import morgan from 'morgan';
 import { notFoundHandler, errorHandler } from './middleware';
 import friendRoutes from './routes/friendRoutes';
 import userRoutes from './routes/userRoutes';
+import streakRoutes from './routes/streakRoutes';
 
 import habitRoutes from './routes/habitRoutes';
 
@@ -38,6 +39,7 @@ app.use('/api', apiRouter);
 apiRouter.use('/auth', authRoutes);
 apiRouter.use('/session', sessionRoutes);
 apiRouter.use('/habits', habitRoutes);
+apiRouter.use('/streaks', streakRoutes);
 apiRouter.use('/friends', friendRoutes);
 apiRouter.use('/user', userRoutes);
 

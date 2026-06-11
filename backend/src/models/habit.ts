@@ -10,12 +10,9 @@ export interface IHabit extends Document {
   targetValue: number;
   targetUnit: string;
   notes?: string;
-<<<<<<< HEAD
   createdBy: string;
-=======
   currentStreak: number;
   personalBest: number;
->>>>>>> e4c9ea7 (base habit streak and section streak backend)
 }
 
 const HabitSchema = new Schema<IHabit>(
@@ -27,12 +24,9 @@ const HabitSchema = new Schema<IHabit>(
     targetValue: { type: Number, required: true, min: 0 },
     targetUnit: { type: String, required: true },
     notes: { type: String },
-<<<<<<< HEAD
     createdBy: { type: String, required: true },
-=======
     currentStreak: { type: Number, required: true, default: 0, min: 0 },
     personalBest: { type: Number, required: true, default: 0, min: 0 },
->>>>>>> e4c9ea7 (base habit streak and section streak backend)
   },
 
   { timestamps: true }
