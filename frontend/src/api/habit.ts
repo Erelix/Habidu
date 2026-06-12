@@ -1,6 +1,18 @@
 import { Habit, HabitLog } from '@/types/habit';
 import { normalizeDateString } from '@/utils/dateHelpers';
 
+export interface SectionStreak {
+  currentStreak: number;
+  personalBest: number;
+  lastLogDate?: string;
+}
+
+export interface SectionStreaks {
+  daily: SectionStreak;
+  weekly: SectionStreak;
+  monthly: SectionStreak;
+}
+
 const API_BASE_URL = import.meta.env.VITE_BASE_URL || 'http://localhost:5000/api';
 
 export async function fetchHabits(): Promise<Habit[]> {
@@ -132,4 +144,19 @@ export async function createHabit(habit: {
   }
   const data = await response.json();
   return data;
+}
+
+export async function fetchStreaks(createdBy: string): Promise<SectionStreaks> {
+  const response = await fetch(`${API_BASE_URL}/streaks?createdBy=${encodeURIComponent(createdBy)}`, {
+    credentials: 'include',
+  });
+  if (!response.ok) {
+    try {
+      const error = await response.json();
+      throw new Error(error.error || 'Failed to fetch streaks');
+    } catch {
+      throw new Error('Failed to fetch streaks');
+    }
+  }
+  return response.json();
 }

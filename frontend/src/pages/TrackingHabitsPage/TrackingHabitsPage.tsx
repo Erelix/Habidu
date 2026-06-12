@@ -11,6 +11,7 @@ import {
   formatDate,
 } from '@/utils/dateHelpers';
 import { useHabitLogs } from './hooks/useHabitLogs';
+import { useStreaksQuery } from './hooks/useStreaksQuery';
 import { DailyHabitsSection } from './sections/DailyHabitsSection';
 import { WeeklyHabitsSection } from './sections/WeeklyHabitsSection';
 import { MonthlyHabitsSection } from './sections/MonthlyHabitsSection';
@@ -42,6 +43,12 @@ export function TrackingHabitsPage(): React.ReactNode {
 
   // Use habit logs hook
   const hookState = useHabitLogs(WEEKLY_ROW_LABELS);
+
+  // Get createdBy from first habit
+  const createdBy = hookState.habits.length > 0 ? hookState.habits[0].createdBy : undefined;
+
+  // Fetch streaks
+  const streaksQuery = useStreaksQuery(createdBy);
 
   // Build bar cells for visualizations
   const dailyBarCells: Record<string, PeriodCell[]> = {};
@@ -140,6 +147,8 @@ export function TrackingHabitsPage(): React.ReactNode {
         editLog={hookState.editLog}
         undoLog={hookState.undoLog}
         dailyHighlightIndex={dailyHighlightIndex}
+        sectionStreak={streaksQuery.data?.daily?.currentStreak || 0}
+        sectionPersonalBest={streaksQuery.data?.daily?.personalBest || 0}
       />
 
       <hr className="my-4 border-neutral-200 dark:border-neutral-700" />
@@ -154,6 +163,8 @@ export function TrackingHabitsPage(): React.ReactNode {
         addLog={hookState.addLog}
         editWeeklyLog={hookState.editWeeklyLog}
         undoWeeklyLog={hookState.undoWeeklyLog}
+        sectionStreak={streaksQuery.data?.weekly?.currentStreak || 0}
+        sectionPersonalBest={streaksQuery.data?.weekly?.personalBest || 0}
       />
 
       <hr className="my-4 border-neutral-200 dark:border-neutral-700" />
@@ -168,6 +179,8 @@ export function TrackingHabitsPage(): React.ReactNode {
         addLog={hookState.addLog}
         editMonthlyLog={hookState.editMonthlyLog}
         undoMonthlyLog={hookState.undoMonthlyLog}
+        sectionStreak={streaksQuery.data?.monthly?.currentStreak || 0}
+        sectionPersonalBest={streaksQuery.data?.monthly?.personalBest || 0}
       />
     </PageLayout>
   );

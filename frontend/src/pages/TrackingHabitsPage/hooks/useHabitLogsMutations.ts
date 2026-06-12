@@ -169,6 +169,10 @@ export function useHabitLogsMutations() {
           (oldData: Record<string, HabitLog[]> | undefined) => oldData
         );
       });
+
+      // Invalidate streaks and habits to force refetch (streak values have changed)
+      queryClient.invalidateQueries({ queryKey: ['streaks'] });
+      queryClient.invalidateQueries({ queryKey: ['habits'] });
     },
     onError: (error, _params, context?: BatchSaveMutationContext) => {
       // Refetch on error to restore correct state
