@@ -11,7 +11,7 @@ export async function create(data: CreateHabitLogBody) {
     if (habit && habit.createdBy) {
       const date = new Date(data.date);
       date.setHours(0, 0, 0, 0);
-      streakService.incrementStreakAfterLogAdded(habit.createdBy, data.habitId, date).catch((error) => {
+      streakService.incrementStreakAfterLogAdded(habit.createdBy, data.habitId, date, data.value).catch((error) => {
         console.error('Error updating streaks:', error);
       });
     }
@@ -70,7 +70,7 @@ export async function upsert(habitId: string, date: string, value: number) {
       if (habit && habit.createdBy) {
         const parsedDate = new Date(date);
         parsedDate.setHours(0, 0, 0, 0);
-        streakService.incrementStreakAfterLogAdded(habit.createdBy, habitId, parsedDate).catch((error) => {
+        streakService.incrementStreakAfterLogAdded(habit.createdBy, habitId, parsedDate, value).catch((error) => {
           console.error('Error updating streaks:', error);
         });
       }

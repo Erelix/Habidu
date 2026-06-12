@@ -2,19 +2,22 @@ import { HabitFrequency } from '../types';
 import { Habit } from '../models/habit';
 import * as userStreaksRepository from '../repositories/userStreaksRepository';
 
-// Increment streaks after a habit log is added or updated
-export async function incrementStreakAfterLogAdded(createdBy: string, habitId: string, date: Date) {
+export async function incrementStreakAfterLogAdded(createdBy: string, habitId: string, date: Date, logValue: number) {
   try {
     const habit = await Habit.findById(habitId);
     if (!habit) return;
 
+    if (logValue < habit.targetValue) {
+      return;
+    }
+
     const frequency = habit.frequency;
     const sectionKey = frequency.toLowerCase() as 'daily' | 'weekly' | 'monthly';
 
-    // Increment the individual habit's current streak
+    // Individual habit's streak increment
     habit.currentStreak = (habit.currentStreak || 0) + 1;
 
-    // Update habit's personal best if current streak exceeded it
+    // PR
     if (habit.currentStreak > habit.personalBest) {
       habit.personalBest = habit.currentStreak;
     }
@@ -35,7 +38,6 @@ export async function incrementStreakAfterLogAdded(createdBy: string, habitId: s
   }
 }
 
-// Decrement streaks after a habit log is removed
 export async function decrementStreakAfterLogRemoved(createdBy: string, habitId: string) {
   try {
     const habit = await Habit.findById(habitId);
@@ -44,7 +46,7 @@ export async function decrementStreakAfterLogRemoved(createdBy: string, habitId:
     const frequency = habit.frequency;
     const sectionKey = frequency.toLowerCase() as 'daily' | 'weekly' | 'monthly';
 
-    // Decrement the individual habit's current streak
+    // Decrement individual habit's streak
     habit.currentStreak = Math.max(0, (habit.currentStreak || 0) - 1);
 
     await habit.save();
@@ -62,7 +64,6 @@ export async function decrementStreakAfterLogRemoved(createdBy: string, habitId:
   }
 }
 
-// Export streak info for API
 export async function getStreaksForUser(createdBy: string) {
   return userStreaksRepository.getStreaksByCreatedBy(createdBy);
 }
