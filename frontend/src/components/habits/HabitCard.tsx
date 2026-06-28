@@ -8,7 +8,7 @@ interface HabitCardProps {
   setRefreshKey: Dispatch<SetStateAction<number>>;
 }
 
-export default function HabitsCard({ habits }: Readonly<HabitCardProps>) {
+export default function HabitsCard({ habits, setRefreshKey }: Readonly<HabitCardProps>) {
   return (
     <Card className="h-full w-full">
       <div className="flex flex-row items-center justify-between px-6">
