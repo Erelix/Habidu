@@ -81,7 +81,7 @@ export function GroupCreateDialog({ onCreated }: Props) {
             {nameError && <p className="text-destructive text-sm">{nameError}</p>}
           </div>
           <DialogFooter>
-            <Button type="submit" disabled={submitting}>
+            <Button type="submit" disabled={submitting} className="transition-all duration-200 hover:-translate-y-1">
               {submitting ? 'Creating…' : 'Create'}
             </Button>
           </DialogFooter>
