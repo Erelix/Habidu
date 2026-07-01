@@ -37,8 +37,9 @@ export function DeleteHabitDialog({ id }: Readonly<DeleteHabitDialogProps>) {
       }}
     >
       <DialogTrigger asChild onClick={() => setOpen(true)}>
-        <Button className="flex h-[5vh] w-[6vw] flex-row bg-white">
+        <Button className="flex h-auto flex-row bg-white transition-all duration-200 hover:-translate-y-1">
           <TrashIcon className="size-8 bg-white text-black" />
+          <span className="ml-2 font-medium text-black">Delete</span>
         </Button>
       </DialogTrigger>
       <DialogContent>

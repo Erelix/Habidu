@@ -20,7 +20,7 @@ export default function HabitsCard({ habits }: Readonly<HabitCardProps>) {
       <div className="flex flex-row items-center justify-between px-6">
         <Input placeholder="Enter habit name" className="mt-2 h-[4vh] w-[25vw] min-w-40" onChange={handleChange} />
       </div>
-      <div className="mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6 py-1">
+      <div className="mt-4 grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto px-6 py-1 md:grid-cols-2">
         {habits
           .filter((habit) => habit.name.toLowerCase().includes(searchTerm))
           .map((habit) => (
