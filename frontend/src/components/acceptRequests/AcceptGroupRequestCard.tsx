@@ -21,7 +21,7 @@ export default function AcceptGroupRequestCard({ display, functionality, onGroup
         ))}
         {display.length === 0 && (
           <div className="text-center">
-            <img src={emptyInbox} className="mx-auto flex size-50"></img>
+            <img src={emptyInbox} className="mx-auto flex size-30"></img>
             <p className="mt-4 text-lg font-semibold text-neutral-900 dark:text-neutral-100">No group invites yet..</p>
           </div>
         )}

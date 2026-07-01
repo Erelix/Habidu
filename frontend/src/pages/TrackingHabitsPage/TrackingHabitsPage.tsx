@@ -112,7 +112,7 @@ export function TrackingHabitsPage(): React.ReactNode {
       <PageLayout title="Tracking Habits">
         <div className="flex items-center justify-center py-12">
           <div className="text-center">
-            <img src={leaf} className="mx-auto size-50" />
+            <img src={leaf} className="mx-auto size-30" />
             <p className="font-medium">No habits found. Create your first habit.</p>
           </div>
         </div>

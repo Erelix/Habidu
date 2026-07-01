@@ -74,7 +74,7 @@ export default function FriendRequestCard() {
           ))
         ) : (
           <div>
-            <img src={empty} className="mx-auto flex size-50"></img>
+            <img src={empty} className="mx-auto flex size-30"></img>
             <p className="mt-4 flex justify-center truncate text-sm text-gray-500">{defaultText}</p>
           </div>
         )}

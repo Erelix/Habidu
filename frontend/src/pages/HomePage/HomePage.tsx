@@ -41,7 +41,7 @@ export function HomePage() {
           <div className="lg:col-span-2">
             <div className="flex items-center justify-center py-12">
               <div className="item-center text-center">
-                <img src={leaf} className="flex size-50"></img>
+                <img src={leaf} className="flex size-30"></img>
                 <p className="mb-4 text-lg font-semibold text-neutral-900 dark:text-neutral-100">No habits yet..</p>
               </div>
             </div>

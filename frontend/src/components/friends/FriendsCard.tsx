@@ -20,7 +20,7 @@ export default function FriendsCard({ friends, onFriendRemoved }: FriendsCardPro
         ))}
         {friends.length === 0 && (
           <div className="text-center">
-            <img src={friendsEmpty} className="mx-auto flex size-50"></img>
+            <img src={friendsEmpty} className="mx-auto flex size-30"></img>
             <p className="mb-4 text-lg font-semibold text-neutral-900 dark:text-neutral-100">No friends yet..</p>
           </div>
         )}
