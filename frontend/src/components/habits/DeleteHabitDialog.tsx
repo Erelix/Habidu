@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/Button';
-import { TrashIcon, X } from 'lucide-react';
+import { Check, TrashIcon, X } from 'lucide-react';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/Dialog';
 import { useState } from 'react';
 import { useDeleteHabitMutation } from '@/hooks/useDeleteHabitMutation';
@@ -44,27 +44,29 @@ export function DeleteHabitDialog({ id }: Readonly<DeleteHabitDialogProps>) {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="text-black-200">Delete a Habit</DialogTitle>
+          <DialogTitle className="text-black-200 flex justify-center">Delete a Habit?</DialogTitle>
         </DialogHeader>
         <DialogFooter>
           <div className="flex w-full justify-center">
             {error && <p className="text-sm text-red-500">{error}</p>}
             {!error && (
               <Button
-                className="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-200 px-4 py-2 text-black transition-all duration-200 hover:-translate-y-1 hover:bg-red-400 hover:shadow-lg disabled:pointer-events-none disabled:bg-red-300 disabled:opacity-50"
+                className="flex h-10 w-40 cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-200 px-4 py-2 text-black transition-all duration-200 hover:-translate-y-1 hover:bg-red-400 hover:shadow-lg disabled:pointer-events-none disabled:bg-red-300 disabled:opacity-50"
                 onClick={handleSubmit}
                 disabled={deleteHabitMutation.isPending}
               >
-                <X className="size-5" />
-                <span className="text-lg font-medium">
-                  {deleteHabitMutation.isPending ? 'Deleting...' : 'Confirm delete'}
-                </span>
+                <Check className="size-5" />
+                <span className="font-medium">{deleteHabitMutation.isPending ? 'Deleting...' : 'Confirm delete'}</span>
               </Button>
             )}
           </div>
           <div className="flex w-full justify-center">
             {!error && (
-              <Button className="h-10 w-30 bg-gray-200 text-black" onClick={() => setOpen(!open)}>
+              <Button
+                className="h-10 w-40 bg-gray-200 text-black transition-all duration-200 hover:-translate-y-1 hover:bg-gray-400 hover:shadow-lg"
+                onClick={() => setOpen(!open)}
+              >
+                <X className="size-5" />
                 Cancel
               </Button>
             )}

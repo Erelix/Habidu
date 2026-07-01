@@ -195,7 +195,7 @@ export function EditHabitDialog({ habit }: Readonly<EditHabitDialogProps>) {
             {error && <p className="text-sm text-red-500">{error}</p>}
             {!error && (
               <Button
-                className="h-10 w-30 bg-gray-200 text-black"
+                className="h-10 w-30 bg-gray-200 text-black transition-all duration-200 hover:-translate-y-1 hover:bg-gray-300"
                 onClick={handleSubmit}
                 disabled={updateHabitMutation.isPending}
               >
