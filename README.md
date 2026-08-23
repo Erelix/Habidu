@@ -1,6 +1,7 @@
 # Habit Tracker
 
-A full-stack habit tracking application with a React frontend and Node.js backend.
+Sourcery Academy Team Project that I took part in developing during 2026 Spring.
+Our team developed full-stack habit tracking application with a React frontend and Node.js backend.
 
 ## Requirements
 
